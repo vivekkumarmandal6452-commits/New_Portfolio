@@ -12,6 +12,7 @@ import {
   siNodedotjs,
   siReact,
   siTailwindcss,
+  siTypescript,
 } from 'simple-icons'
 import { RevealBlock, SectionBadge, SpotlightCard } from '../components/MotionPrimitives'
 import { extraSkills, primarySkills, type SkillItem } from '../data/portfolio'
@@ -23,6 +24,7 @@ type FilterCategory = (typeof categories)[number]
 const simpleIconMap: Record<string, { path: string }> = {
   react: siReact,
   nextjs: siNextdotjs,
+  typescript: siTypescript,
   javascript: siJavascript,
   tailwindcss: siTailwindcss,
   nodejs: siNodedotjs,
