@@ -148,11 +148,34 @@ function AmbitionPreview() {
   return <div className="flex h-full w-full flex-col overflow-hidden bg-gradient-to-br from-violet-950 via-violet-800 to-fuchsia-700 text-white"><div className="flex h-6 items-center justify-between border-b border-white/15 bg-black/10 px-2.5"><span className="text-[7px] font-semibold tracking-wider">AMBITION ACADEMY</span><span className="rounded bg-white/15 px-1.5 py-0.5 text-[6px]">LEARN</span></div><div className="flex flex-1 items-center justify-between gap-3 px-4"><div><p className="text-[7px] font-semibold text-violet-200">ONLINE LEARNING</p><p className="mt-1 text-[14px] font-extrabold leading-tight">Learn. Achieve.<br />Go Beyond.</p><span className="mt-2 inline-block rounded-full bg-white px-2 py-1 text-[6px] font-bold text-violet-800">Explore Courses</span></div><div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-white/25 bg-white/10"><GraduationCap size={31} className="text-violet-100" /></div></div></div>
 }
 
+function VidyapuriPreview() {
+  return (
+    <div className="flex h-full w-full flex-col overflow-hidden bg-[#f8fcf8] text-[#12372a]">
+      <div className="flex h-6 shrink-0 items-center justify-between border-b border-emerald-950/10 bg-white px-2.5">
+        <div className="flex gap-1"><span className="h-1.5 w-1.5 rounded-full bg-rose-400" /><span className="h-1.5 w-1.5 rounded-full bg-amber-400" /><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /></div>
+        <span className="text-[6.5px] font-semibold tracking-wider text-emerald-800">VIDYAPURI WELFARE SOCIETY</span><span className="w-4" />
+      </div>
+      <div className="flex items-center justify-between bg-white px-3.5 py-2">
+        <div><span className="text-[9px] font-extrabold tracking-tight">Vidyapuri Welfare Society</span><p className="text-[5.5px] text-emerald-800">Lalgutuwa, Ranchi</p></div>
+        <span className="rounded-md bg-[#0b593d] px-2 py-1 text-[6px] font-bold text-white">Join us</span>
+      </div>
+      <div className="relative flex flex-1 flex-col justify-between overflow-hidden bg-gradient-to-br from-[#063f2e] via-[#0a6847] to-[#15975d] p-3.5 text-white">
+        <div className="absolute -right-6 -top-7 h-24 w-24 rounded-full border-[14px] border-[#f4bd3c]/90 opacity-90" />
+        <div className="relative"><p className="text-[6px] font-semibold uppercase tracking-[0.16em] text-[#f8d274]">Sports · Service · Togetherness</p><p className="mt-1.5 text-[15px] font-extrabold leading-tight">Building Community.<br />Inspiring Excellence.</p><p className="mt-1 text-[6.5px] text-emerald-50/90">Website · Member App · Admin Panel</p></div>
+        <div className="relative grid grid-cols-3 gap-1.5 text-center">
+          {['QR ID card', '9 roles', '15 admin pages'].map((item) => <span key={item} className="rounded-md bg-white/12 px-1 py-1.5 text-[5.5px] font-semibold text-white/95">{item}</span>)}
+        </div>
+      </div>
+    </div>
+  )
+}
+
 function ProjectPreview({ project }: { project: ProjectItem }) {
   if (project.id === 'farm-fusion') return <FarmFusionPreview />
   if (project.id === 'cara-ecommerce') return <EcommercePreview />
   if (project.id === 'sviet-cse') return <SvietPreview />
   if (project.id === 'ambition-academy') return <AmbitionPreview />
+  if (project.id === 'vidyapuri-welfare-society') return <VidyapuriPreview />
   return (
     <img
       src={project.image}

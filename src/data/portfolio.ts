@@ -11,7 +11,7 @@ export const navigation = [
 ] as const
 
 export const heroStats = [
-  { value: '4', label: 'Live Projects', icon: Code2 },
+  { value: '5', label: 'Live Projects', icon: Code2 },
   { value: '70+', label: 'Client Videos', icon: Play },
   { value: '3', label: 'Experience Roles', icon: Trophy },
 ] as const
@@ -70,6 +70,7 @@ export interface SkillItem {
 export const primarySkills: SkillItem[] = [
   { id: 'react', name: 'React', category: 'Frontend', color: '#61DAFB', iconType: 'simple' },
   { id: 'nextjs', name: 'Next.js', category: 'Frontend', color: '#FFFFFF', iconType: 'simple' },
+  { id: 'typescript', name: 'TypeScript', category: 'Frontend', color: '#3178C6', iconType: 'simple' },
   { id: 'javascript', name: 'JavaScript', category: 'Frontend', color: '#F7DF1E', iconType: 'simple' },
   { id: 'tailwindcss', name: 'Tailwind CSS', category: 'Frontend', color: '#38BDF8', iconType: 'simple' },
   { id: 'nodejs', name: 'Node.js', category: 'Backend', color: '#5FA04E', iconType: 'simple' },
@@ -116,6 +117,21 @@ export interface ProjectItem {
 }
 
 export const projectsData: ProjectItem[] = [
+  {
+    id: 'vidyapuri-welfare-society',
+    title: 'Vidyapuri Welfare Society',
+    subtitle: 'Sports Society Website, Member App & Admin Panel',
+    image: '/images/project-ambition.jpg',
+    accent: '#158a52',
+    description: 'A live bilingual platform for a sports society in Lalgutuwa, Ranchi—combining a public website, installable member app, and a 15-page admin panel for day-to-day operations.',
+    features: [
+      'Online membership, QR-verified digital ID cards, profiles, schedules, and attendance for members and players',
+      'Coach attendance workflows with correction history, plus events, posters, gallery, news, finance, documents, and reports in the admin panel',
+      'Role-based access for 9 roles, protected at the PostgreSQL layer with row-level security and an audit trail',
+    ],
+    tech: ['Next.js 16', 'React 19', 'TypeScript 5', 'Tailwind CSS 4', 'Supabase', 'PostgreSQL', 'Cloudflare Workers', 'PWA', 'RLS'],
+    liveUrl: 'https://www.vidyapurisportingclub.workers.dev/',
+  },
   {
     id: 'sviet-cse',
     title: 'SVIET CSE Portal',
