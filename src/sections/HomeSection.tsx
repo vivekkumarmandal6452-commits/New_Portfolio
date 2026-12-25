@@ -42,7 +42,7 @@ export function HomeSection() {
         className="pointer-events-none absolute inset-0 z-0 will-change-transform"
       >
         <img
-          src="/images/hero-workspace.jpg"
+          src="/images/hero-workspace.webp"
           alt="Developer and video editing dual-monitor studio workstation"
           className="h-full w-full object-cover object-[72%_center] md:object-center"
         />

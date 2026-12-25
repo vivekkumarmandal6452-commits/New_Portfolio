@@ -40,7 +40,8 @@ export function Navbar() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-40">
-      <div className="mx-auto flex h-[86px] max-w-[1460px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-14">
+      <div aria-hidden="true" className={`pointer-events-none absolute inset-x-0 top-0 h-[86px] border-b border-white/10 bg-[#04060a]/85 backdrop-blur-xl transition-opacity duration-300 md:hidden ${scrolled ? 'opacity-100' : 'opacity-0'}`} />
+      <div className="relative mx-auto flex h-[86px] max-w-[1460px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-14">
         {/* Brand Wordmark (clean monochrome, no blue dot) */}
         <a
           href="#home"
@@ -120,7 +121,7 @@ export function Navbar() {
             exit={{ opacity: 0, y: -10, scale: 0.98 }}
             transition={{ duration: 0.22 }}
             aria-label="Mobile navigation"
-            className="mx-4 mt-1 flex flex-col gap-1 rounded-2xl border border-white/15 bg-[#070b13]/95 p-3 shadow-2xl backdrop-blur-2xl md:hidden"
+            className="relative mx-4 mt-1 flex flex-col gap-1 rounded-2xl border border-white/15 bg-[#070b13]/95 p-3 shadow-2xl backdrop-blur-2xl md:hidden"
           >
             {navigation.map((item) => {
               const isActive = activeId === item.id

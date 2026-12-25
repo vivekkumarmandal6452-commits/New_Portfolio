@@ -4,10 +4,12 @@ import { useRef, useState } from 'react'
 import { siJavascript, siReact, siTypescript } from 'simple-icons'
 import { RevealBlock, SectionBadge } from '../components/MotionPrimitives'
 import { aboutData } from '../data/portfolio'
+import { useModalBehavior } from '../hooks/useModalBehavior'
 import { EASE_PREMIUM } from '../lib/motion'
 
 export function AboutSection() {
   const [modalOpen, setModalOpen] = useState(false)
+  useModalBehavior(modalOpen, () => setModalOpen(false))
   const stageRef = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({
     target: stageRef,
@@ -114,7 +116,8 @@ export function AboutSection() {
             />
 
             <img
-              src="/images/about-stage.jpg"
+              src="/images/about-stage.webp"
+              loading="lazy"
               alt="Floating developer laptop displaying VS Code emblem on glowing blue pedestal"
               className="h-full w-full rounded-3xl object-cover mix-blend-lighten"
               style={{
@@ -151,7 +154,7 @@ export function AboutSection() {
               className="animate-float-slow absolute right-[9%] top-[12%] flex h-[56px] w-[56px] items-center justify-center rounded-2xl border border-white/15 bg-[#0d1c0d]/88 shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_12px_30px_rgba(0,0,0,0.5)] backdrop-blur-xl sm:h-[64px] sm:w-[64px]"
             >
               <svg viewBox="0 0 24 24" className="h-8 w-8 sm:h-9 sm:w-9" aria-hidden="true">
-                <path d={siJavascript.path} fill="#84cc16" />
+                <path d={siJavascript.path} fill="#F7DF1E" />
               </svg>
             </motion.div>
 

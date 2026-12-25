@@ -16,6 +16,8 @@
     scroll-behavior: smooth;
     font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
     color-scheme: dark;
+    scrollbar-gutter: stable;
+    scroll-padding-top: 40px;
   }
 
   body {
@@ -335,6 +337,30 @@
   button {
     cursor: none;
   }
+}
+
+/* Endless tools strip under the hero */
+.marquee {
+  mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
+}
+
+.marquee-track {
+  animation: marquee 48s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* The search field sits in its own bordered row, so the ring would only double it */
+input.quick-input:focus-visible {
+  outline: none;
 }
 
 /* Floating & ambient animations */

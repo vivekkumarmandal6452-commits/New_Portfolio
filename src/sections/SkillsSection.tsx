@@ -10,7 +10,9 @@ import {
   siMongodb,
   siNextdotjs,
   siNodedotjs,
+  siPostgresql,
   siReact,
+  siSupabase,
   siTailwindcss,
   siTypescript,
 } from 'simple-icons'
@@ -30,6 +32,8 @@ const simpleIconMap: Record<string, { path: string }> = {
   nodejs: siNodedotjs,
   express: siExpress,
   mongodb: siMongodb,
+  postgresql: siPostgresql,
+  supabase: siSupabase,
   github: siGithub,
   figma: siFigma,
   blender: siBlender,

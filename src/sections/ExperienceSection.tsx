@@ -2,7 +2,8 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, BriefcaseBusiness, Check, Clapperboard, Code2, X } from 'lucide-react'
 import { useState } from 'react'
 import { RevealBlock, SectionBadge } from '../components/MotionPrimitives'
-import { journeyData } from '../data/portfolio'
+import { journeyData, projectsData } from '../data/portfolio'
+import { useModalBehavior } from '../hooks/useModalBehavior'
 import { EASE_PREMIUM } from '../lib/motion'
 
 const journeyIcons = [Code2, Clapperboard, BriefcaseBusiness]
@@ -11,6 +12,7 @@ const journeyAccents = ['#58b5ff', '#c084fc', '#45d39a']
 export function ExperienceSection() {
   const [detailsOpen, setDetailsOpen] = useState(false)
   const [activeJourney, setActiveJourney] = useState(0)
+  useModalBehavior(detailsOpen, () => setDetailsOpen(false))
 
   return (
     <section id="experience" className="relative overflow-hidden bg-[#04060a] py-24 sm:py-28 lg:py-32">
@@ -70,7 +72,7 @@ export function ExperienceSection() {
           <div className="mx-auto mt-7 flex max-w-[680px] flex-wrap items-center justify-center gap-x-7 gap-y-2 text-[12px] font-medium text-[#9fb4cb]">
             <span><strong className="mr-1.5 text-white">3</strong>experience roles</span><span className="hidden h-4 w-px bg-white/15 sm:block" />
             <span><strong className="mr-1.5 text-white">70+</strong>client videos delivered</span><span className="hidden h-4 w-px bg-white/15 sm:block" />
-            <span><strong className="mr-1.5 text-white">4</strong>live web projects</span>
+            <span><strong className="mr-1.5 text-white">{projectsData.length}</strong>live web projects</span>
           </div>
         </RevealBlock>
       </div>

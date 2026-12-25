@@ -1,9 +1,11 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, Check, CheckCircle2, Copy, Mail, Send, X } from 'lucide-react'
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { siGithub } from 'simple-icons'
 import { RevealBlock, SectionBadge, SpotlightCard } from '../components/MotionPrimitives'
 import { contactChannels, portfolio } from '../data/portfolio'
+import { useModalBehavior } from '../hooks/useModalBehavior'
+import { contactTopics, onOpenContactForm, type ContactTopic } from '../lib/contact'
 import { EASE_PREMIUM } from '../lib/motion'
 
 const formspreeEndpoint = 'https://formspree.io/f/maejpvdw'
@@ -36,6 +38,15 @@ export function ContactSection() {
     }
   }
 
+  const [topic, setTopic] = useState<ContactTopic>(contactTopics[0])
+
+  useEffect(() => onOpenContactForm((chosen) => {
+    if (chosen) setTopic(chosen)
+    setSubmitted(false)
+    setSubmitError('')
+    setFormOpen(true)
+  }), [])
+
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault()
     if (!name.trim() || !email.trim() || !message.trim()) return
@@ -53,9 +64,10 @@ export function ContactSection() {
         body: JSON.stringify({
           name: name.trim(),
           email: email.trim(),
+          topic,
           message: message.trim(),
           _replyto: email.trim(),
-          _subject: `New portfolio message from ${name.trim()}`,
+          _subject: `${topic}: portfolio message from ${name.trim()}`,
         }),
       })
 
@@ -78,12 +90,13 @@ export function ContactSection() {
     setSubmitted(false)
     setSubmitError('')
   }
+  useModalBehavior(formOpen, closeForm)
 
   return (
     <section id="contact" className="relative overflow-hidden bg-[#04060a] py-24 sm:py-28 lg:py-36">
       <div className="section-glow-divider absolute inset-x-0 top-0" />
       <div className="pointer-events-none absolute inset-0 z-0">
-        <img src="/images/contact-horizon.jpg" alt="Glowing blue curved horizon backdrop" className="h-full w-full object-cover object-bottom opacity-95" />
+        <img loading="lazy" src="/images/contact-horizon.webp" alt="Glowing blue curved horizon backdrop" className="h-full w-full object-cover object-bottom opacity-95" />
         <div className="absolute inset-0" style={{ background: 'linear-gradient(90deg, rgba(4,6,10,0.88) 0%, rgba(4,6,10,0.62) 38%, rgba(4,6,10,0.18) 70%, rgba(4,6,10,0.1) 100%)' }} />
         <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(4,6,10,0.92) 0%, rgba(4,6,10,0.15) 26%, rgba(4,6,10,0) 78%, rgba(3,5,8,0.88) 100%)' }} />
       </div>
@@ -104,7 +117,7 @@ export function ContactSection() {
           </RevealBlock>
         </div>
 
-        <div className="flex justify-center lg:col-span-6 lg:justify-end"><div className="grid w-full max-w-[290px] grid-cols-2 gap-4 sm:max-w-[320px] sm:gap-5">
+        <div className="flex justify-center lg:col-span-6 lg:justify-end"><div className="grid w-full max-w-[460px] grid-cols-3 gap-3 sm:gap-5">
           {contactChannels.map((channel, index) => (
             <motion.a key={channel.id} href={channel.href} target={channel.id === 'email' ? undefined : '_blank'} rel={channel.id === 'email' ? undefined : 'noreferrer'} initial={{ opacity: 0, y: 24, scale: 0.92, filter: 'blur(4px)' }} whileInView={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }} viewport={{ once: true, amount: 0.25 }} transition={{ duration: 0.55, ease: EASE_PREMIUM, delay: 0.1 + index * 0.08 }} aria-label={channel.label} className="group">
               <SpotlightCard className="glass-panel-premium flex aspect-square flex-col items-center justify-center gap-2.5 rounded-3xl p-4 transition-all duration-300 hover:-translate-y-2 hover:border-[#55b2ff]/65 hover:shadow-[0_20px_44px_rgba(32,126,255,0.32)]"><span className="transition-transform duration-300 group-hover:scale-110"><ChannelIcon id={channel.id} /></span><span className="text-[12px] font-medium text-[#d4e1f2] group-hover:text-white">{channel.label}</span></SpotlightCard>
@@ -122,6 +135,14 @@ export function ContactSection() {
             ) : (
               <><SectionBadge label="Send a Message" /><h3 className="mt-4 text-2xl font-extrabold text-white sm:text-3xl">Start a <span className="text-electric">Project</span></h3>
                 <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+                  <fieldset>
+                    <legend className="mb-2 block text-xs font-medium text-[#b9c6db]">What is it about?</legend>
+                    <div className="flex flex-wrap gap-2">
+                      {contactTopics.map((option) => (
+                        <button key={option} type="button" aria-pressed={topic === option} onClick={() => setTopic(option)} className={`min-h-10 rounded-full border px-3.5 text-[13px] font-semibold transition-colors ${topic === option ? 'border-white bg-white text-[#06101e]' : 'border-white/18 text-[#d4e1f2] hover:border-white/50'}`}>{option}</button>
+                      ))}
+                    </div>
+                  </fieldset>
                   <div><label htmlFor="contact-name" className="mb-1.5 block text-xs font-medium text-[#b9c6db]">Your Name</label><input id="contact-name" type="text" required value={name} onChange={(event) => setName(event.target.value)} placeholder="Your name" className="w-full rounded-xl border border-white/15 bg-[#060b14]/80 px-4 py-3 text-sm text-white placeholder:text-white/35 transition focus:border-[#4da3ff] focus:bg-[#091224]" /></div>
                   <div><label htmlFor="contact-email" className="mb-1.5 block text-xs font-medium text-[#b9c6db]">Email Address</label><input id="contact-email" type="email" required value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" className="w-full rounded-xl border border-white/15 bg-[#060b14]/80 px-4 py-3 text-sm text-white placeholder:text-white/35 transition focus:border-[#4da3ff] focus:bg-[#091224]" /></div>
                   <div><label htmlFor="contact-message" className="mb-1.5 block text-xs font-medium text-[#b9c6db]">Message</label><textarea id="contact-message" required rows={4} value={message} onChange={(event) => setMessage(event.target.value)} placeholder="Tell me about your project..." className="w-full resize-none rounded-xl border border-white/15 bg-[#060b14]/80 px-4 py-3 text-sm text-white placeholder:text-white/35 transition focus:border-[#4da3ff] focus:bg-[#091224]" /></div>
