@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, ExternalLink, Play, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { RevealBlock, SectionBadge } from '../components/MotionPrimitives'
 import { videoEditingData, videoGalleryUrl, videoShowreel } from '../data/portfolio'
+import { useMediaQuery } from '../hooks/useMediaQuery'
 import { useModalBehavior } from '../hooks/useModalBehavior'
 import { openContactForm } from '../lib/contact'
 import { EASE_PREMIUM } from '../lib/motion'
@@ -52,6 +53,7 @@ function ReelPlayer({ index, onChange, onClose }: { index: number; onChange: (in
 
 export function VideoEditingSection() {
   const [active, setActive] = useState<number | null>(null)
+  const curved = useMediaQuery('(min-width: 1024px) and (prefers-reduced-motion: no-preference)')
   useEffect(() => onOpenReel(setActive), [])
 
   return (
@@ -83,15 +85,19 @@ export function VideoEditingSection() {
           </RevealBlock>
         </div>
 
-        <div className="-mx-5 mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-3 [scrollbar-width:none] sm:-mx-8 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-5 lg:gap-5 lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden">
-          {videoShowreel.map((video, index) => (
+        <div className="-mx-5 mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-3 [scrollbar-width:none] sm:-mx-8 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-5 lg:gap-5 lg:overflow-visible lg:px-0 lg:[perspective:1300px] [&::-webkit-scrollbar]:hidden">
+          {videoShowreel.map((video, index) => {
+            const fromCenter = index - (videoShowreel.length - 1) / 2
+            const pose = curved ? { rotateY: fromCenter * -13, z: Math.abs(fromCenter) * 22 - 40 } : { rotateY: 0, z: 0 }
+            return (
             <motion.button
               key={video.id}
               type="button"
               onClick={() => setActive(index)}
               aria-label={`Play ${video.title}`}
-              initial={{ opacity: 0, y: 28 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, y: 40, rotateY: 0, z: curved ? -260 : 0 }}
+              whileInView={{ opacity: 1, y: 0, ...pose }}
+              whileHover={curved ? { rotateY: 0, z: 50, transition: { duration: 0.35, ease: EASE_PREMIUM } } : undefined}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.65, ease: EASE_PREMIUM, delay: index * 0.07 }}
               className="group relative aspect-[9/16] w-[62vw] max-w-[270px] shrink-0 snap-center overflow-hidden rounded-[22px] border border-white/12 bg-[#0d0a22] lg:w-auto lg:max-w-none"
@@ -103,7 +109,8 @@ export function VideoEditingSection() {
                 <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/20 backdrop-blur-md transition-colors duration-300 group-hover:bg-white group-hover:text-[#070614]"><Play size={16} className="ml-0.5 fill-current" /></span>
               </span>
             </motion.button>
-          ))}
+            )
+          })}
         </div>
 
         <RevealBlock delay={0.1}>

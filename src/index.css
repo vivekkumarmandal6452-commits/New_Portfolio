@@ -363,6 +363,40 @@ input.quick-input:focus-visible {
   outline: none;
 }
 
+/* Cards that lean towards the mouse */
+.tilt {
+  display: block;
+  perspective: 1000px;
+}
+
+.tilt-body {
+  position: relative;
+  display: block;
+  height: 100%;
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tilt-body::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--glare-x, 50%) var(--glare-y, 50%), rgba(255, 255, 255, 0.16), transparent 55%);
+  transition: opacity 0.35s ease;
+}
+
+.tilt:hover .tilt-body::after {
+  opacity: 1;
+}
+
+.tilt-layer {
+  transform: translateZ(46px);
+}
+
 /* Floating & ambient animations */
 @keyframes scroll-wheel {
   0%,
@@ -460,5 +494,9 @@ input.quick-input:focus-visible {
   }
   .custom-cursor {
     display: none;
+  }
+  .tilt-body,
+  .tilt-layer {
+    transform: none;
   }
 }

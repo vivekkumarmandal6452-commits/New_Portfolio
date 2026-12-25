@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight, Check, ChevronLeft, ChevronRight, ExternalLin
 import { useState } from 'react'
 import { siGithub } from 'simple-icons'
 import { RevealBlock, SectionBadge } from '../components/MotionPrimitives'
+import { Tilt } from '../components/Tilt'
 import { projectsData, type ProjectItem } from '../data/portfolio'
 import { useModalBehavior } from '../hooks/useModalBehavior'
 import { EASE_PREMIUM } from '../lib/motion'
@@ -56,8 +57,10 @@ function FeaturedProject({ project, onOpen }: { project: ProjectItem; onOpen: ()
           </div>
         </div>
         <button type="button" onClick={onOpen} aria-label={`Open ${project.title} details`} className="relative order-1 block text-left md:order-2 md:col-span-6 lg:col-span-5">
-          <BrowserFrame project={project} />
-          {project.mobileImage && <PhoneFrame src={project.mobileImage} title={project.title} className="absolute -bottom-3 right-3 w-[21%] max-lg:hidden" />}
+          <Tilt>
+            <BrowserFrame project={project} />
+            {project.mobileImage && <PhoneFrame src={project.mobileImage} title={project.title} className="tilt-layer absolute -bottom-3 right-3 w-[21%] max-lg:hidden" />}
+          </Tilt>
         </button>
       </article>
     </RevealBlock>
@@ -162,6 +165,7 @@ export function ProjectsSection() {
         <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {others.map((project, index) => (
             <RevealBlock key={project.id} delay={index * 0.06} className="h-full min-w-0">
+              <Tilt max={9} className="h-full">
               <button
                 type="button"
                 onClick={() => setSelected(index + 1)}
@@ -179,6 +183,7 @@ export function ProjectsSection() {
                   <ArrowRight size={17} className="mt-0.5 hidden shrink-0 text-white/45 transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-white sm:block" />
                 </span>
               </button>
+              </Tilt>
             </RevealBlock>
           ))}
         </div>

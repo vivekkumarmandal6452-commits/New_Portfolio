@@ -1,6 +1,6 @@
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
 import { ArrowRight, Mail } from 'lucide-react'
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { HeroStats } from '../components/HeroStats'
 import { RoleBadge } from '../components/RoleBadge'
 import { ScrollIndicator } from '../components/ScrollIndicator'
@@ -28,6 +28,24 @@ export function HomeSection() {
   const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '14%'])
   const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.07])
   const copyY = useTransform(scrollYProgress, [0, 1], ['0%', '12%'])
+  const reducedMotion = useReducedMotion()
+
+  // The studio shifts slightly against the mouse, which gives the photo depth.
+  const pointerX = useMotionValue(0)
+  const pointerY = useMotionValue(0)
+  const depthX = useSpring(pointerX, { stiffness: 60, damping: 20 })
+  const depthY = useSpring(pointerY, { stiffness: 60, damping: 20 })
+  useEffect(() => {
+    if (reducedMotion) return
+    const move = (event: PointerEvent) => {
+      if (event.pointerType !== 'mouse' || window.scrollY > window.innerHeight) return
+      pointerX.set((0.5 - event.clientX / window.innerWidth) * 34)
+      pointerY.set((0.5 - event.clientY / window.innerHeight) * 20)
+    }
+    window.addEventListener('pointermove', move, { passive: true })
+    return () => window.removeEventListener('pointermove', move)
+  }, [pointerX, pointerY, reducedMotion])
+
   const copyOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.15])
 
   return (
@@ -41,7 +59,8 @@ export function HomeSection() {
         style={{ y: bgY, scale: bgScale }}
         className="pointer-events-none absolute inset-0 z-0 will-change-transform"
       >
-        <img
+        <motion.img
+          style={{ x: depthX, y: depthY, scale: 1.05 }}
           src="/images/hero-workspace.webp"
           alt="Developer and video editing dual-monitor studio workstation"
           className="h-full w-full object-cover object-[72%_center] md:object-center"
@@ -94,30 +113,38 @@ export function HomeSection() {
           </motion.div>
 
           {/* Headline Block with Left Electric Blue Vertical Accent Line */}
-          <motion.div variants={reveal} className="relative pl-5 sm:pl-6">
+          <motion.div variants={reveal} className="relative w-fit pl-5 sm:pl-6">
+            {/* A timeline playhead crosses the headline once, then rests as the accent line */}
             <motion.span
               aria-hidden="true"
-              initial={{ scaleY: 0 }}
-              animate={{ scaleY: 1 }}
-              transition={{ duration: 0.85, ease: EASE_PREMIUM, delay: 0.25 }}
-              className="absolute bottom-1 left-0 top-1 w-[2.5px] origin-top rounded-full"
+              initial={reducedMotion ? false : { left: '0%', scaleY: 0 }}
+              animate={{ left: ['0%', '0%', '100%', '0%'], scaleY: 1 }}
+              transition={reducedMotion ? { duration: 0 } : { left: { duration: 2.3, times: [0, 0.12, 0.62, 1], ease: 'easeInOut', delay: 0.35 }, scaleY: { duration: 0.35, delay: 0.3 } }}
+              className="absolute bottom-1 top-1 z-10 w-[2.5px] rounded-full"
               style={{
-                background:
-                  'linear-gradient(180deg, rgba(59,156,255,0.1) 0%, #48a2ff 22%, #60c0ff 55%, #2b86ff 85%, rgba(43,134,255,0.1) 100%)',
-                boxShadow: '0 0 14px rgba(59,156,255,0.7)',
+                background: 'linear-gradient(180deg, #9fdcff 0%, #48a2ff 30%, #2b86ff 100%)',
+                boxShadow: '0 0 16px rgba(59,156,255,0.85)',
               }}
-            />
+            >
+              <span className="absolute -left-[4.5px] -top-1.5 h-0 w-0 border-x-[6px] border-t-[8px] border-x-transparent border-t-[#9fdcff]" />
+            </motion.span>
 
-            <p className="mb-1.5 text-[22px] font-normal tracking-[-0.02em] text-[#eef2f7] sm:text-[26px] lg:text-[28px]">
-              {portfolio.eyebrow}
-            </p>
+            <motion.div
+              initial={reducedMotion ? false : { clipPath: 'inset(-20% 100% -20% 0%)' }}
+              animate={{ clipPath: 'inset(-20% -10% -20% 0%)' }}
+              transition={reducedMotion ? { duration: 0 } : { duration: 1.15, ease: 'easeInOut', delay: 0.63 }}
+            >
+              <p className="mb-1.5 text-[22px] font-normal tracking-[-0.02em] text-[#eef2f7] sm:text-[26px] lg:text-[28px]">
+                {portfolio.eyebrow}
+              </p>
 
-            <h1 className="text-[39px] font-extrabold leading-[1.06] tracking-[-0.035em] text-white sm:text-[54px] lg:text-[62px]">
-              <span className="text-white">{portfolio.headlineWhite} </span>
-              <span className="bg-gradient-to-r from-[#67c4ff] via-[#3490ff] to-[#1e74ff] bg-clip-text text-transparent drop-shadow-[0_0_28px_rgba(47,141,255,0.28)]">
-                {portfolio.headlineBlue}
-              </span>
-            </h1>
+              <h1 className="text-[39px] font-extrabold leading-[1.06] tracking-[-0.035em] text-white sm:text-[54px] lg:text-[62px]">
+                <span className="text-white">{portfolio.headlineWhite} </span>
+                <span className="bg-gradient-to-r from-[#67c4ff] via-[#3490ff] to-[#1e74ff] bg-clip-text text-transparent">
+                  {portfolio.headlineBlue}
+                </span>
+              </h1>
+            </motion.div>
           </motion.div>
 
           {/* Description */}
