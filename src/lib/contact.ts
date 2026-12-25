@@ -1,4 +1,4 @@
-export const contactTopics = ['Website or web app', 'Video editing', 'Website + video', 'Job or internship'] as const
+export const contactTopics = ['Website or web app', 'Video editing', 'Website + video', 'Something else'] as const
 export type ContactTopic = (typeof contactTopics)[number]
 
 const OPEN_CONTACT = 'portfolio:open-contact'

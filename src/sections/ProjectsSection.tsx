@@ -43,19 +43,19 @@ function PhoneFrame({ src, title, className = '' }: { src: string; title: string
 function FeaturedProject({ project, onOpen }: { project: ProjectItem; onOpen: () => void }) {
   return (
     <RevealBlock>
-      <article className="glass-panel-premium group relative grid items-center gap-9 overflow-hidden rounded-[30px] p-5 sm:p-8 lg:grid-cols-12 lg:gap-12 lg:p-11">
+      <article className="glass-panel-premium group relative grid items-center gap-6 overflow-hidden rounded-[24px] p-4 sm:p-6 md:grid-cols-12 md:gap-8 lg:gap-12 lg:p-8">
         <div aria-hidden="true" className="absolute inset-0 opacity-30" style={{ background: `radial-gradient(circle at 78% 20%, ${project.accent}, transparent 52%)` }} />
-        <div className="relative order-2 lg:order-1 lg:col-span-5">
-          <h3 className="text-[28px] font-extrabold leading-[1.1] tracking-[-0.03em] text-white sm:text-[36px]">{project.title}</h3>
+        <div className="relative order-2 md:order-1 md:col-span-6 lg:col-span-7 lg:pl-2">
+          <h3 className="text-[24px] font-extrabold leading-[1.15] tracking-[-0.03em] text-white sm:text-[30px]">{project.title}</h3>
           <p className="mt-2 text-[15px] font-medium text-[#9fc9ee]">{project.subtitle}</p>
-          <p className="mt-5 text-[15.5px] leading-[1.7] text-[#c0cce0]">{project.description}</p>
-          <p className="mt-5 text-[13.5px] leading-[1.7] text-[#93a5bd]">{project.tech.slice(0, 6).join(' · ')}</p>
-          <div className="mt-7 flex flex-wrap gap-3">
+          <p className="mt-4 max-w-[600px] text-[15px] leading-[1.65] text-[#c0cce0]">{project.description}</p>
+          <p className="mt-3 text-[13.5px] leading-[1.7] text-[#93a5bd] max-sm:hidden">{project.tech.slice(0, 6).join(' · ')}</p>
+          <div className="mt-6 flex flex-wrap gap-3">
             <a href={project.liveUrl} target="_blank" rel="noreferrer" className="cta-pill-blue"><span>Visit live site</span><ArrowUpRight size={16} /></a>
             <button type="button" onClick={onOpen} className="cta-pill-outline"><span>Project details</span></button>
           </div>
         </div>
-        <button type="button" onClick={onOpen} aria-label={`Open ${project.title} details`} className="relative order-1 block text-left lg:order-2 lg:col-span-7">
+        <button type="button" onClick={onOpen} aria-label={`Open ${project.title} details`} className="relative order-1 block text-left md:order-2 md:col-span-6 lg:col-span-5">
           <BrowserFrame project={project} />
           {project.mobileImage && <PhoneFrame src={project.mobileImage} title={project.title} className="absolute -bottom-3 right-3 w-[21%] max-lg:hidden" />}
         </button>
@@ -144,10 +144,10 @@ export function ProjectsSection() {
   const [featured, ...others] = projectsData
 
   return (
-    <section id="projects" className="relative overflow-hidden bg-[#050810] py-24 sm:py-28 lg:py-32">
+    <section id="projects" className="relative overflow-hidden bg-[#050810] py-20 sm:py-24">
       <div className="section-glow-divider absolute inset-x-0 top-0" />
       <div className="relative z-10 mx-auto max-w-[1460px] px-5 sm:px-8 lg:px-14">
-        <div className="mb-12 max-w-[680px]">
+        <div className="mb-9 max-w-[680px]">
           <RevealBlock><SectionBadge label="My Projects" /></RevealBlock>
           <RevealBlock delay={0.08}>
             <h2 className="mt-6 text-[38px] font-extrabold leading-[1.08] tracking-[-0.035em] text-white sm:text-[48px] lg:text-[54px]">Featured <span className="text-electric">Projects</span></h2>
@@ -159,23 +159,24 @@ export function ProjectsSection() {
 
         <FeaturedProject project={featured} onOpen={() => setSelected(0)} />
 
-        <div className="mt-5 grid gap-5 md:grid-cols-2">
+        <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {others.map((project, index) => (
-            <RevealBlock key={project.id} delay={(index % 2) * 0.08} className="h-full">
+            <RevealBlock key={project.id} delay={index * 0.06} className="h-full min-w-0">
               <button
                 type="button"
                 onClick={() => setSelected(index + 1)}
-                className="group relative flex h-full w-full flex-col overflow-hidden rounded-[26px] border border-white/11 bg-[#0a101c] p-4 text-left transition-colors duration-300 hover:border-white/30 sm:p-6"
+                className="group relative flex h-full w-full flex-col overflow-hidden rounded-[18px] border border-white/11 bg-[#0a101c] p-2.5 text-left transition-colors duration-300 hover:border-white/30 sm:rounded-[20px] sm:p-3.5"
               >
-                <span aria-hidden="true" className="absolute inset-0 opacity-20 transition-opacity duration-500 group-hover:opacity-40" style={{ background: `radial-gradient(circle at 50% 0%, ${project.accent}, transparent 62%)` }} />
-                <span className="relative block w-full"><BrowserFrame project={project} /></span>
-                <span className="relative mt-6 flex w-full items-end justify-between gap-4 px-1">
+                <span aria-hidden="true" className="absolute inset-0 opacity-15 transition-opacity duration-500 group-hover:opacity-40" style={{ background: `radial-gradient(circle at 50% 0%, ${project.accent}, transparent 65%)` }} />
+                <span className="relative block aspect-[16/10] w-full overflow-hidden rounded-[11px] border border-white/10">
+                  <img src={project.image} alt="" width={1280} height={800} loading="lazy" className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]" />
+                </span>
+                <span className="relative mt-3.5 flex w-full flex-1 items-start justify-between gap-2 px-1 pb-1.5">
                   <span className="min-w-0">
-                    <span className="block text-[21px] font-bold tracking-[-0.025em] text-white">{project.title}</span>
-                    <span className="mt-1 block text-[14px] text-[#a9b9ce]">{project.subtitle}</span>
-                    <span className="mt-3 block text-[13px] text-[#8799b1]">{project.tech.slice(0, 4).join(' · ')}</span>
+                    <span className="block text-[15px] font-bold leading-[1.25] tracking-[-0.02em] text-white sm:text-[17px]">{project.title}</span>
+                    <span className="mt-1 block text-[13px] leading-[1.45] text-[#a9b9ce]">{project.subtitle}</span>
                   </span>
-                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/18 text-white transition-colors duration-300 group-hover:border-white group-hover:bg-white group-hover:text-[#06101e]"><ArrowRight size={17} /></span>
+                  <ArrowRight size={17} className="mt-0.5 hidden shrink-0 text-white/45 transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-white sm:block" />
                 </span>
               </button>
             </RevealBlock>

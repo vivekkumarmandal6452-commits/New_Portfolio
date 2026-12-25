@@ -1,8 +1,8 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, Check, CheckCircle2, Copy, Mail, Send, X } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Check, CheckCircle2, Copy, Mail, Send, X } from 'lucide-react'
 import { useEffect, useState, type FormEvent } from 'react'
 import { siGithub } from 'simple-icons'
-import { RevealBlock, SectionBadge, SpotlightCard } from '../components/MotionPrimitives'
+import { RevealBlock, SectionBadge } from '../components/MotionPrimitives'
 import { contactChannels, portfolio } from '../data/portfolio'
 import { useModalBehavior } from '../hooks/useModalBehavior'
 import { contactTopics, onOpenContactForm, type ContactTopic } from '../lib/contact'
@@ -11,11 +11,11 @@ import { EASE_PREMIUM } from '../lib/motion'
 const formspreeEndpoint = 'https://formspree.io/f/maejpvdw'
 
 function ChannelIcon({ id }: { id: string }) {
-  if (id === 'email') return <Mail size={30} strokeWidth={1.8} className="text-white" />
+  if (id === 'email') return <Mail size={21} strokeWidth={1.8} className="shrink-0 text-white" />
   if (id === 'linkedin') {
-    return <svg viewBox="0 0 24 24" className="h-8 w-8 fill-[#38bdf8]" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z" /></svg>
+    return <svg viewBox="0 0 24 24" className="h-[22px] w-[22px] shrink-0 fill-[#38bdf8]" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z" /></svg>
   }
-  return <svg viewBox="0 0 24 24" className="h-8 w-8 fill-white" aria-hidden="true"><path d={siGithub.path} /></svg>
+  return <svg viewBox="0 0 24 24" className="h-[21px] w-[21px] shrink-0 fill-white" aria-hidden="true"><path d={siGithub.path} /></svg>
 }
 
 export function ContactSection() {
@@ -93,7 +93,7 @@ export function ContactSection() {
   useModalBehavior(formOpen, closeForm)
 
   return (
-    <section id="contact" className="relative overflow-hidden bg-[#04060a] py-24 sm:py-28 lg:py-36">
+    <section id="contact" className="relative overflow-hidden bg-[#04060a] py-20 sm:py-24 lg:py-28">
       <div className="section-glow-divider absolute inset-x-0 top-0" />
       <div className="pointer-events-none absolute inset-0 z-0">
         <img loading="lazy" src="/images/contact-horizon.webp" alt="Glowing blue curved horizon backdrop" className="h-full w-full object-cover object-bottom opacity-95" />
@@ -117,13 +117,22 @@ export function ContactSection() {
           </RevealBlock>
         </div>
 
-        <div className="flex justify-center lg:col-span-6 lg:justify-end"><div className="grid w-full max-w-[460px] grid-cols-3 gap-3 sm:gap-5">
-          {contactChannels.map((channel, index) => (
-            <motion.a key={channel.id} href={channel.href} target={channel.id === 'email' ? undefined : '_blank'} rel={channel.id === 'email' ? undefined : 'noreferrer'} initial={{ opacity: 0, y: 24, scale: 0.92, filter: 'blur(4px)' }} whileInView={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }} viewport={{ once: true, amount: 0.25 }} transition={{ duration: 0.55, ease: EASE_PREMIUM, delay: 0.1 + index * 0.08 }} aria-label={channel.label} className="group">
-              <SpotlightCard className="glass-panel-premium flex aspect-square flex-col items-center justify-center gap-2.5 rounded-3xl p-4 transition-all duration-300 hover:-translate-y-2 hover:border-[#55b2ff]/65 hover:shadow-[0_20px_44px_rgba(32,126,255,0.32)]"><span className="transition-transform duration-300 group-hover:scale-110"><ChannelIcon id={channel.id} /></span><span className="text-[12px] font-medium text-[#d4e1f2] group-hover:text-white">{channel.label}</span></SpotlightCard>
-            </motion.a>
-          ))}
-        </div></div>
+        <RevealBlock delay={0.16} className="lg:col-span-5 lg:col-start-8">
+          <ul className="divide-y divide-white/10 overflow-hidden rounded-[22px] border border-white/12 bg-[#070c16]/75 backdrop-blur-xl">
+            {contactChannels.map((channel) => (
+              <li key={channel.id}>
+                <a href={channel.href} target={channel.id === 'email' ? undefined : '_blank'} rel={channel.id === 'email' ? undefined : 'noreferrer'} className="group flex items-center gap-4 px-5 py-4 transition-colors hover:bg-white/[0.06] sm:px-6">
+                  <ChannelIcon id={channel.id} />
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[15px] font-semibold text-white">{channel.label}</span>
+                    <span className="block truncate text-[13.5px] text-[#a9b9ce]">{channel.value}</span>
+                  </span>
+                  <ArrowUpRight size={17} className="shrink-0 text-white/45 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </RevealBlock>
       </div>
 
       <AnimatePresence>{formOpen && (
